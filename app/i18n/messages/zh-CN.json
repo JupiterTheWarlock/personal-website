@@ -14,6 +14,15 @@
     "slogan": "持续发布 AI 游戏开发 Demo、原型与实验",
     "motto": "杀死旧自我，成为新人类"
   },
+  "home": {
+    "playLatest": "在 TapTap 上试玩新作",
+    "browseWork": "浏览作品",
+    "nowBuilding": "正在开发",
+    "latestNote": "最新笔记",
+    "allOnItch": "itch.io 全部作品",
+    "gameDetails": "游戏介绍",
+    "onGitHub": "GitHub 主页"
+  },
   "meta": {
     "title": "术士木星 — 独立游戏设计师 & 开发者",
     "description": "术士木星的游戏作品、开源项目与开发笔记。"

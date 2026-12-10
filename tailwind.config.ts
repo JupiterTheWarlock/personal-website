@@ -16,7 +16,7 @@ const config: Config = {
         'dark-bg':       '#141210',
       },
       fontFamily: {
-        mono: ['Courier New', 'Fira Code', 'monospace'],
+        mono: ['ui-monospace', 'Cascadia Code', 'Consolas', 'Liberation Mono', 'monospace'],
       },
     },
   },

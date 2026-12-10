@@ -14,6 +14,15 @@
     "slogan": "AI ゲーム開発のデモ・プロトタイプ・実験を発信中",
     "motto": "古い自分を殺し、新しい人間になる。"
   },
+  "home": {
+    "playLatest": "新作を TapTap でプレイ",
+    "browseWork": "作品を見る",
+    "nowBuilding": "開発中",
+    "latestNote": "最新ノート",
+    "allOnItch": "itch.io の全作品",
+    "gameDetails": "ゲーム紹介",
+    "onGitHub": "GitHub プロフィール"
+  },
   "meta": {
     "title": "Jupiter The Warlock — インディーゲームデザイナー & 開発者",
     "description": "Jupiter The Warlock のゲーム作品、オープンソースプロジェクト、開発ノート。"

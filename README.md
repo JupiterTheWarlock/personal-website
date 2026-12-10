@@ -1,12 +1,13 @@
 # Jupiter The Warlock - Personal Website
 
-> ASCII 风格个人网站 | Indie Game Developer's Personal Website
+> 深空控制台风格个人网站 | Indie Game Developer's Personal Website
 
 ## 🎨 风格
 
-- **主题**: ASCII 码风格 + 暗黑模式
-- **灵感**: 终端界面、Cyberpunk UI、Retro Terminal
-- **视觉效果**: CRT 扫描线、Glow 发光、闪烁光标
+- **主题**: 深空控制台，叠在三站共享的虚空水母场景之上
+- **配色**: 品牌橙负责主要按钮与开发状态，场景紫负责分区编号等次要强调
+- **字体**: 正文用品牌无衬线字体，导航、标签和元信息用系统等宽字体
+- 设计约定见 [.impeccable.md](.impeccable.md)
 
 ## 🛠️ 技术栈
 

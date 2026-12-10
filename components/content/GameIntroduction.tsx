@@ -1,7 +1,7 @@
 import Image from 'next/image';
 import { getMessages } from '@/app/i18n/messages';
 import type { Locale } from '@/app/i18n/config';
-import { sewerKingArtwork } from '@/app/content/sewer-king';
+import { sewerKingArtwork, sewerKingVersion } from '@/app/content/sewer-king';
 import TapTapPlay from './TapTapPlay';
 
 export default function GameIntroduction({ locale, backHref }: {
@@ -12,7 +12,7 @@ export default function GameIntroduction({ locale, backHref }: {
     <article className="game-page">
       <a className="game-back game-link" href={backHref}>← {copy.back}</a>
       <header className="game-heading">
-        <p className="game-version">{copy.edition} · 0.3.6</p>
+        <p className="game-version">{copy.edition} · {sewerKingVersion}</p>
         <h1>{copy.title}</h1>
         <p className="game-description">{copy.tagline}</p>
         <p className="game-note">{copy.gameLanguage}</p>

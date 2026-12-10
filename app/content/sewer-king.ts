@@ -4,3 +4,6 @@ export function sewerKingArtwork(locale: string) {
     ? '/images/games/aaa-sewer-king-promo-zh-CN.jpg'
     : '/images/games/aaa-sewer-king-promo.jpg';
 }
+
+// Version of the build currently published on TapTap.
+export const sewerKingVersion = '0.3.6';

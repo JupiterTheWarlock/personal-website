@@ -14,6 +14,15 @@
     "slogan": "Shipping AI game dev demos, prototypes and experiments",
     "motto": "Kill the old self. Become a new human."
   },
+  "home": {
+    "playLatest": "Play the new game on TapTap",
+    "browseWork": "Browse work",
+    "nowBuilding": "Now building",
+    "latestNote": "Latest note",
+    "allOnItch": "All games on itch.io",
+    "gameDetails": "Game details",
+    "onGitHub": "GitHub profile"
+  },
   "meta": {
     "title": "Jupiter The Warlock — Indie Game Designer & Developer",
     "description": "Games, open-source projects, and development notes by Jupiter The Warlock."

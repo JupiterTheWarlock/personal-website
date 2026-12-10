@@ -8,7 +8,7 @@ export default function HomePage({
   params: { locale: string };
 }) {
   const { locale } = params;
-  const { hero, nav, social } = getMessages(locale);
+  const { hero, nav, social, home, sewerKing } = getMessages(locale);
 
-  return <HomeContent copy={{ hero, nav, social }} content={getHomeContent(locale)} />;
+  return <HomeContent copy={{ hero, nav, social, home, sewerKing }} content={getHomeContent(locale)} />;
 }
