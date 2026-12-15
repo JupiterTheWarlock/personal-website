@@ -5,6 +5,7 @@ const base = process.env.TEST_BASE_URL || 'http://127.0.0.1:8096';
 const origin = 'https://games.jupiterthewarlock.com';
 const escape = value => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#x27;');
 for (const locale of ['zh-CN','zh-TW','en-US','ja-JP']) {
+  const region = { 'zh-CN':'zh', 'zh-TW':'zh-tw', 'en-US':'en', 'ja-JP':'ja' }[locale];
   const copy = JSON.parse(await readFile(new URL(`../app/i18n/messages/${locale}.json`, import.meta.url), 'utf8'));
   for (const path of ['/', '/aaa-sewer-king/']) {
     const response = await fetch(`${base}${path}?lang=${locale}`, { redirect: 'manual', headers: { Cookie: 'NEXT_LOCALE=invalid' } });
@@ -14,7 +15,7 @@ for (const locale of ['zh-CN','zh-TW','en-US','ja-JP']) {
     const html = await response.text();
     const head = html.split('</head>')[0];
     assert.ok(head.includes('name="twitter:card" content="summary_large_image"'));
-    const imageUrl = `${origin}/images/games/aaa-sewer-king-promo${locale === 'zh-CN' ? '-zh-CN' : ''}.jpg`;
+    const imageUrl = `${origin}/images/games/clogfather-${locale.startsWith('zh') ? 'zh' : region}.jpg`;
     assert.ok(head.includes(`property="og:image" content="${imageUrl}"`));
     assert.ok(head.includes(`name="twitter:image" content="${imageUrl}"`));
     assert.ok(html.includes(`<html lang="${locale}">`));
@@ -26,7 +27,7 @@ for (const locale of ['zh-CN','zh-TW','en-US','ja-JP']) {
     assert.ok(!html.includes('#contact') && !html.includes('#notes'));
     if (path !== '/') {
       for (const key of ['tagline','description','desktopCombat','touchControls','beginnerNote','saveNote']) assert.ok(html.includes(escape(copy.sewerKing[key])), `${locale}: ${key}`);
-      assert.ok(html.includes('href="https://www.taptap.cn/app/978232"'), `${locale}: TapTap play link`);
+      assert.ok(html.includes(`href="https://clogfather.jupiterthewarlock.com/${region}/"`), `${locale}: web demo link`);
       assert.ok(!html.includes('/aaa-sewer-king/play/') && !html.includes('<iframe'), `${locale}: no WebGL player`);
     }
   }
@@ -39,11 +40,11 @@ for (const path of ['/personal-website/', '/zh-CN/', '/animations/', '/notes/', 
 for (const path of ['/aaa-sewer-king/play', '/aaa-sewer-king/play/', '/aaa-sewer-king/play/index.html', '/aaa-sewer-king/play/Build/game.wasm']) {
   const response = await fetch(`${base}${path}`, { redirect: 'manual' });
   assert.equal(response.status, 301, path);
-  assert.equal(response.headers.get('location'), 'https://www.taptap.cn/app/978232', path);
+  assert.equal(response.headers.get('location'), 'https://clogfather.jupiterthewarlock.com/', path);
 }
 const gamePage = await (await fetch(`${base}/aaa-sewer-king/?lang=zh-CN`)).text();
-assert.ok(gamePage.includes('https://www.taptap.cn/app/978232'));
-for (const filename of ['aaa-sewer-king-promo-zh-CN.jpg', 'aaa-sewer-king-promo.jpg', 'aaa-sewer-king-icon.png']) assert.equal((await fetch(`${base}/images/games/${filename}`)).status, 200);
+assert.ok(gamePage.includes('https://clogfather.jupiterthewarlock.com/'));
+for (const filename of ['clogfather-zh.jpg', 'clogfather-en.jpg', 'clogfather-ja.jpg', 'clogfather-icon.png']) assert.equal((await fetch(`${base}/images/games/${filename}`)).status, 200);
 const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
 assert.ok(sitemap.includes(origin) && !sitemap.includes('/play/') && !sitemap.includes('https://jupiterthewarlock.com'));
-console.log('Unknown routes, removed runtime, TapTap link, images and game-only sitemap passed');
+console.log('Unknown routes, removed runtime, web demo link, images and game-only sitemap passed');

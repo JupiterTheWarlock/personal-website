@@ -15,12 +15,11 @@
     "motto": "Kill the old self. Become a new human."
   },
   "home": {
-    "playLatest": "Play the new game on TapTap",
+    "playLatest": "Play the latest demo",
     "browseWork": "Browse work",
     "nowBuilding": "Now building",
     "latestNote": "Latest note",
     "allOnItch": "All games on itch.io",
-    "gameDetails": "Game details",
     "onGitHub": "GitHub profile"
   },
   "meta": {
@@ -37,37 +36,37 @@
     "gcores": "Gcores"
   },
   "sewerKing": {
-    "title": "AAA Sewer King",
-    "description": "Hold the line at the well and fire marbles, bouncing them off the walls to clear monsters as they climb. Earn copper coins on each run, then return to the office to upgrade your knowledge tree and unlock more marbles, enchantments, and equipment. Push through three districts as the sewer water rises, then face the final boss in the deepest depths.",
+    "title": "CLOGFATHER",
+    "description": "Bank marbles off the shaft walls and send them through Splitter Rigs to clear waves of monsters. Bring copper and monster parts back to town for permanent upgrades. Explore the Old Quarter and Foundry Ward with 76 Knowledge Tree nodes in the demo.",
     "back": "All games",
-    "edition": "Work-in-progress demo",
-    "play": "Play on TapTap",
-    "openStandalone": "Open on TapTap",
-    "downloadNote": "Opens the TapTap game page, playable on mobile or TapTap for PC.",
+    "edition": "Web demo",
+    "play": "Play in browser",
+    "openStandalone": "Open in a new window",
+    "downloadNote": "Play the first two districts for free. No download required.",
     "controlsTitle": "How to play",
-    "gameLanguage": "In-game text: Simplified Chinese only.",
+    "gameLanguage": "Available in 13 languages, including English.",
     "saveTitle": "Your save",
-    "saveNote": "Saves follow your TapTap account and device. See the TapTap version for details.",
+    "saveNote": "Progress is saved in this browser. Clearing site data deletes your save.",
     "close": "Close game",
     "fullscreen": "Fullscreen",
     "exitFullscreen": "Exit fullscreen",
     "fullscreenUnavailable": "Fullscreen is unavailable in this browser. You can open the game standalone.",
-    "frameTitle": "Play AAA Sewer King",
+    "frameTitle": "Play CLOGFATHER",
     "loading": "Loading game",
     "ready": "Game ready. Click to enter",
     "running": "Game running",
-    "tagline": "Clear sewers with marbles. Upgrade, then take on the next well.",
+    "tagline": "A short incremental game about clearing sewers with marbles.",
     "assetNote": "Some game assets were generated with AI.",
-    "artworkAlt": "AAA Sewer King promotional illustration",
-    "artworkCaption": "Promotional illustration",
+    "artworkAlt": "CLOGFATHER cover art",
+    "artworkCaption": "Cover art",
     "desktopTitle": "Desktop controls",
     "desktopCombat": "Aim with the mouse and hold the left button to keep firing. After purchasing the movement research, move with A/D or the left/right arrow keys. Press Esc or the pause button to open settings.",
     "desktopMap": "On the map and knowledge tree, click a facility or research node, drag to pan, and use the mouse wheel to zoom. On the map, hold the right button and drag horizontally to rotate.",
     "touchTitle": "Touch controls",
     "touchControls": "Press and drag on the right half of the screen to aim. Firing starts automatically when you move away from the joystick center; release to stop. After unlocking movement, tap the direction buttons on the left to move. Outside combat, tap or drag with one finger and pinch with two fingers to zoom. Tap a knowledge node to read it, then tap again to research it.",
-    "platformNote": "The game is available on TapTap for mobile and TapTap for PC. Playtests and updates follow the TapTap page.",
+    "platformNote": "Play directly in your browser.",
     "beginnerTitle": "Your first run",
-    "beginnerNote": "After your first run, open the office and spend copper coins on permanent upgrades before heading back down. Being unable to move at the start is normal: movement unlocks through research."
+    "beginnerNote": "After your first run, spend copper on permanent upgrades in the Knowledge Tree before heading back to the shaft."
   },
   "content": {
     "art-inspiration": {
@@ -79,8 +78,8 @@
       "description": "Explore entries by activity, followers and ratings. Filter by genre, development method and platform, with data cached in your browser."
     },
     "aaa-sewer-king": {
-      "title": "AAA Sewer King",
-      "description": "Clear sewers with marbles. Upgrade, then take on the next well."
+      "title": "CLOGFATHER",
+      "description": "A short incremental game about clearing sewers with marbles."
     },
     "pixel-cosmos-studio": {
       "title": "Star & Planet Generator",

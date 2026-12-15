@@ -1,3 +1,5 @@
+import { demoOrigin, sewerKingArtwork } from './sewer-king';
+
 export interface ContentCardData {
   id: string;
   title: string;
@@ -20,11 +22,10 @@ export const games: ContentCardData[] = [
   {
     id: 'aaa-sewer-king',
     title: 'AAA下水道清理大王',
-    description: '弹珠清污，收工升级，再下一口井。',
-    // Approved promotional illustration from the game's 0.3.6 handoff.
-    image: '/images/games/aaa-sewer-king-promo-zh-CN.jpg',
+    description: '用弹珠清理下水道的短篇增量游戏。',
+    image: sewerKingArtwork('zh-CN'),
     imageFit: 'contain',
-    url: 'https://games.jupiterthewarlock.com/aaa-sewer-king/',
+    url: demoOrigin + '/',
   },
   {
     id: 'orbital-throw',

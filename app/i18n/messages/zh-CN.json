@@ -15,12 +15,11 @@
     "motto": "杀死旧自我，成为新人类"
   },
   "home": {
-    "playLatest": "在 TapTap 上试玩新作",
+    "playLatest": "在浏览器试玩新作",
     "browseWork": "浏览作品",
     "nowBuilding": "正在开发",
     "latestNote": "最新笔记",
     "allOnItch": "itch.io 全部作品",
-    "gameDetails": "游戏介绍",
     "onGitHub": "GitHub 主页"
   },
   "meta": {
@@ -38,16 +37,16 @@
   },
   "sewerKing": {
     "title": "AAA下水道清理大王",
-    "description": "守在井口发射弹珠，借井壁反弹清理不断爬升的怪物。每趟作业赚取铜币，回事务所升级知识树，解锁更多弹珠、附魔和设备。在不断上涨的井水中打通三片街区，再挑战最深处的最终 Boss。",
+    "description": "在井口瞄准，让弹珠沿井壁反弹，借分球装置清掉成群的怪物。收工后带回铜币和怪物材料，解锁知识树上的永久升级。试玩版开放旧城区和铸炉区，共有 76 个知识树节点。",
     "back": "所有游戏",
-    "edition": "开发中试玩版",
-    "play": "在 TapTap 上试玩",
-    "openStandalone": "在 TapTap 打开",
-    "downloadNote": "将打开 TapTap 游戏页，可在手机端或 TapTap PC 版中游玩。",
+    "edition": "网页版试玩",
+    "play": "在线试玩",
+    "openStandalone": "在新窗口打开",
+    "downloadNote": "无需下载，可免费试玩前两个街区。",
     "controlsTitle": "怎么玩",
-    "gameLanguage": "游戏内文字：简体中文。",
+    "gameLanguage": "支持简体中文等 13 种语言。",
     "saveTitle": "关于存档",
-    "saveNote": "存档跟随 TapTap 账号与设备，具体以 TapTap 版本为准。",
+    "saveNote": "进度保存在当前浏览器中。清除网站数据会删除存档。",
     "close": "关闭游戏",
     "fullscreen": "全屏",
     "exitFullscreen": "退出全屏",
@@ -56,18 +55,18 @@
     "loading": "正在加载游戏",
     "ready": "游戏已准备好，请点击进入",
     "running": "游戏运行中",
-    "tagline": "弹珠清污，收工升级，再下一口井。",
+    "tagline": "用弹珠清理下水道的短篇增量游戏。",
     "assetNote": "部分游戏资产使用 AI 生成。",
-    "artworkAlt": "AAA下水道清理大王宣传插画",
-    "artworkCaption": "宣传插画",
+    "artworkAlt": "AAA下水道清理大王游戏封面",
+    "artworkCaption": "游戏封面",
     "desktopTitle": "电脑操作",
     "desktopCombat": "鼠标瞄准，按住左键连续发射。购买移动研究后，使用 A/D 或 ←/→ 移动。按 Esc 或暂停按钮打开设置。",
     "desktopMap": "地图与知识树：点击设施或研究节点，拖动平移，滚轮缩放。地图中按住右键横向拖动可旋转视角。",
     "touchTitle": "触屏操作",
     "touchControls": "在屏幕右半边按住并拖动瞄准，偏离摇杆中心后自动发射，松手停止。解锁移动后，点按左侧方向按钮移动。局外单指点选或拖动，双指缩放；知识节点先点阅读，再点研究。",
-    "platformNote": "游戏在 TapTap 手机端与 TapTap PC 版中提供，试玩与更新以 TapTap 页面为准。",
+    "platformNote": "在浏览器中直接游玩。",
     "beginnerTitle": "第一次下井",
-    "beginnerNote": "第一次作业结束后，点击“事务所”，用铜币购买永久升级，再下井。开局不能移动是正常的研究解锁流程。"
+    "beginnerNote": "第一次收工后，用铜币在知识树上解锁永久升级，再回到井口。"
   },
   "content": {
     "art-inspiration": {
@@ -80,7 +79,7 @@
     },
     "aaa-sewer-king": {
       "title": "AAA下水道清理大王",
-      "description": "弹珠清污，收工升级，再下一口井。"
+      "description": "用弹珠清理下水道的短篇增量游戏。"
     },
     "pixel-cosmos-studio": {
       "title": "星空生成器",

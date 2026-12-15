@@ -1,7 +1,7 @@
 import { games, tools, explorations, notes, type ContentCardData } from './home';
 import { fallbackLocale, isLocale } from '../i18n/config';
 import { getMessages, type CardText } from '../i18n/messages';
-import { sewerKingArtwork } from './sewer-king';
+import { sewerKingArtwork, sewerKingDemo } from './sewer-king';
 
 export function localizeCards(
   cards: ContentCardData[],
@@ -22,7 +22,7 @@ export function getHomeContent(locale: string) {
     games: localizeCards(games, translated, fallback).map(card => ({
       ...card,
       url: card.id === 'aaa-sewer-king'
-        ? `${card.url}?lang=${isLocale(locale) ? locale : fallbackLocale}`
+        ? sewerKingDemo(locale)
         : card.url.startsWith('/') ? `/${isLocale(locale) ? locale : fallbackLocale}${card.url}` : card.url,
       image: card.id === 'aaa-sewer-king' ? sewerKingArtwork(locale) : card.image,
     })),

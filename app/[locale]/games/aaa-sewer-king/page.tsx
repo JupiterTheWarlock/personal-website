@@ -8,7 +8,7 @@ export function generateMetadata({ params }: { params: { locale: string } }) {
   return gamesMetadata(params.locale, true);
 }
 
-// Pages redirects this old introduction; the legacy runtime remains for existing saves.
+// Pages redirects the legacy URL to the localized web demo.
 export default function SewerKingPage({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) notFound();
   return <GameIntroduction locale={params.locale} backHref={`/${params.locale}/#games`} />;

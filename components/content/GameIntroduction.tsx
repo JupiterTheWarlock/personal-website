@@ -1,8 +1,7 @@
 import Image from 'next/image';
 import { getMessages } from '@/app/i18n/messages';
 import type { Locale } from '@/app/i18n/config';
-import { sewerKingArtwork, sewerKingVersion } from '@/app/content/sewer-king';
-import TapTapPlay from './TapTapPlay';
+import { sewerKingArtwork, sewerKingDemo } from '@/app/content/sewer-king';
 
 export default function GameIntroduction({ locale, backHref }: {
   locale: Locale; backHref: string;
@@ -12,15 +11,22 @@ export default function GameIntroduction({ locale, backHref }: {
     <article className="game-page">
       <a className="game-back game-link" href={backHref}>← {copy.back}</a>
       <header className="game-heading">
-        <p className="game-version">{copy.edition} · {sewerKingVersion}</p>
+        <p className="game-version">{copy.edition}</p>
         <h1>{copy.title}</h1>
         <p className="game-description">{copy.tagline}</p>
         <p className="game-note">{copy.gameLanguage}</p>
       </header>
-      <TapTapPlay copy={copy} />
+      <section className="unity-player" aria-label={copy.play}>
+        <div className="game-launch">
+          <a className="game-button game-button--primary" href={sewerKingDemo(locale)} target="_blank" rel="noopener noreferrer">
+            {copy.play} ↗
+          </a>
+          <p>{copy.downloadNote}</p>
+        </div>
+      </section>
       <div className="game-overview">
         <figure className="game-artwork">
-          <Image src={sewerKingArtwork(locale)} alt={copy.artworkAlt} width={1920} height={1080} />
+          <Image src={sewerKingArtwork(locale)} alt={copy.artworkAlt} width={1232} height={706} />
           <figcaption>{copy.artworkCaption}</figcaption>
         </figure>
         <div>

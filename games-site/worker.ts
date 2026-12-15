@@ -1,5 +1,6 @@
 import { detectLocale } from '../app/i18n/routing';
 import { isLocale, localeCookie } from '../app/i18n/config';
+import { demoOrigin } from '../app/content/sewer-king';
 
 type Assets = { fetch: (request: Request) => Promise<Response> };
 
@@ -8,7 +9,7 @@ export default {
     const url = new URL(request.url);
     const path = url.pathname;
     if (path === '/aaa-sewer-king/play' || path.startsWith('/aaa-sewer-king/play/')) {
-      return Response.redirect('https://www.taptap.cn/app/978232', 301);
+      return Response.redirect(demoOrigin + '/', 301);
     }
     const redirect = (pathname: string) => { url.pathname = pathname; return Response.redirect(url.href, 308); };
     if (path === '/aaa-sewer-king') return redirect('/aaa-sewer-king/');

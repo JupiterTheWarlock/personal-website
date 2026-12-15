@@ -1,10 +1,8 @@
 /* eslint-disable @next/next/no-img-element */
 import { avatarUrl, type ContentCardData } from '@/app/content/home';
-import { sewerKingVersion } from '@/app/content/sewer-king';
 import type { Messages } from '@/app/i18n/messages';
 import PresentationModes from './PresentationModes';
 import SocialLinks from './SocialLinks';
-import { TAP_TAP_URL } from './TapTapPlay';
 
 const brandName = 'Jupiter The Warlock';
 const email = 'jupiterthewarlock679@gmail.com';
@@ -43,7 +41,7 @@ export default function HomeContent({ copy, content }: HomeContentProps) {
   const { games, explorations, notes } = content;
   const [featured, ...otherGames] = games;
   const latestNote = notes[0];
-  const edition = `${copy.sewerKing.edition} · ${sewerKingVersion}`;
+  const edition = copy.sewerKing.edition;
 
   return (
     <div className="home-shell">
@@ -58,7 +56,7 @@ export default function HomeContent({ copy, content }: HomeContentProps) {
           {copy.hero.title !== brandName ? <p className="hero-alias" lang="en">{brandName}</p> : null}
           <p className="hero-slogan">{copy.hero.slogan}</p>
           <div className="hero-actions">
-            <a className="button-primary" href={TAP_TAP_URL} target="_blank" rel="noopener noreferrer">
+            <a className="button-primary" href={featured.url} {...external(featured.url)}>
               {copy.home.playLatest} <span aria-hidden="true">→</span>
             </a>
             <a className="button-secondary" href="#games">{copy.home.browseWork}</a>
@@ -84,7 +82,7 @@ export default function HomeContent({ copy, content }: HomeContentProps) {
             more={{ href: 'https://jupiter-the-warlock.itch.io/', label: copy.home.allOnItch }} />
           <article className="feature-card">
             <a className="feature-media" href={featured.url} {...external(featured.url)} tabIndex={-1} aria-hidden="true">
-              <img src={featured.image} alt="" />
+              <img src={featured.image} width={1232} height={706} alt={copy.sewerKing.artworkAlt} />
             </a>
             <div className="feature-body">
               <span className="feature-badge"><i aria-hidden="true" />{edition}</span>
@@ -92,8 +90,7 @@ export default function HomeContent({ copy, content }: HomeContentProps) {
               <p className="feature-tagline">{featured.description}</p>
               <p className="feature-description">{copy.sewerKing.description}</p>
               <div className="hero-actions">
-                <a className="button-primary" href={TAP_TAP_URL} target="_blank" rel="noopener noreferrer">{copy.sewerKing.play}</a>
-                <a className="button-secondary" href={featured.url} {...external(featured.url)}>{copy.home.gameDetails}</a>
+                <a className="button-primary" href={featured.url} {...external(featured.url)}>{copy.sewerKing.play}</a>
               </div>
             </div>
           </article>

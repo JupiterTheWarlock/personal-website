@@ -55,7 +55,7 @@ test('game host serves only game pages at short URLs and keeps locale choices pr
   }
   const removed = await gamesWorker.fetch(new Request('https://games.example/aaa-sewer-king/play/'), env);
   assert.equal(removed.status, 301);
-  assert.equal(removed.headers.get('location'), 'https://www.taptap.cn/app/978232');
+  assert.equal(removed.headers.get('location'), 'https://clogfather.jupiterthewarlock.com/');
 });
 
 test('Unity messages require both the runtime window and origin, and a known game event', () => {
@@ -117,11 +117,11 @@ test('explicit locales and assets bypass language routing', async () => {
   }
 });
 
-test('retired WebGL runtime redirects to TapTap', async () => {
+test('retired WebGL runtime redirects to the standalone demo', async () => {
   for (const path of ['/games/aaa-sewer-king/play/', '/games/aaa-sewer-king/play/index.html', '/games/aaa-sewer-king/play/Build/game.wasm']) {
     const response = await onRequest({ request: new Request(`https://example.com${path}`), next: () => { assert.fail('must redirect'); } });
     assert.equal(response.status, 301);
-    assert.equal(response.headers.get('location'), 'https://www.taptap.cn/app/978232');
+    assert.equal(response.headers.get('location'), 'https://clogfather.jupiterthewarlock.com/');
   }
 });
 
@@ -172,11 +172,16 @@ test('all four dictionaries have complete UI and content translations', () => {
     checkShape(dictionaries['zh-CN'], dictionaries[locale], locale);
     assert.deepEqual(Object.keys(dictionaries[locale].content).sort(), ids, locale);
     const localized = getHomeContent(locale);
+    const region = { 'zh-CN':'zh', 'zh-TW':'zh-tw', 'en-US':'en', 'ja-JP':'ja' }[locale];
+    const game = localized.games.find(card => card.id === 'aaa-sewer-king');
+    assert.equal(game.title, dictionaries[locale].sewerKing.title);
+    assert.equal(game.description, dictionaries[locale].sewerKing.tagline);
+    assert.ok(fs.existsSync(path.join(__dirname, '../public', game.image)));
     const entries = [...localized.games, ...localized.tools, ...localized.explorations, ...localized.notes];
     assert.deepEqual(entries.map(({ url, image }) => ({ url, image })), cards.map(({ id, url, image }) => ({
-      url: id === 'aaa-sewer-king' ? `${url}?lang=${locale}` : url.startsWith('/') && !['game-art-style', 'art-inspiration'].includes(id) ? `/${locale}${url}` : url,
+      url: id === 'aaa-sewer-king' ? `https://clogfather.jupiterthewarlock.com/${region}/` : url.startsWith('/') && !['game-art-style', 'art-inspiration'].includes(id) ? `/${locale}${url}` : url,
       image: id === 'aaa-sewer-king'
-        ? `/images/games/aaa-sewer-king-promo${locale === 'zh-CN' ? '-zh-CN' : ''}.jpg`
+        ? `/images/games/clogfather-${locale.startsWith('zh') ? 'zh' : region}.jpg`
         : image,
     })));
     if (!locale.startsWith('zh') && locale !== 'ja-JP') {
@@ -199,7 +204,7 @@ test('delisted game stays removed; notes link to the two requested X articles', 
   assert.equal(tools.find(tool => tool.id === 'game-art-style').url, 'https://mygamesartstyle.jupiterthewarlock.com/');
   assert.equal(tools.find(tool => tool.id === 'spotlight-gamejam-2026').url, 'https://spotlight.jupiterthewarlock.com');
   assert.ok(!games.some(game => game.id === 'pixel-cosmos-studio'));
-  assert.equal(games.find(game => game.id === 'aaa-sewer-king').url, 'https://games.jupiterthewarlock.com/aaa-sewer-king/');
+  assert.equal(games.find(game => game.id === 'aaa-sewer-king').url, 'https://clogfather.jupiterthewarlock.com/');
   assert.ok(!games.some(game => /(?:aaa-sewer-king|runawayengine|booom2026)\.(?:jthewl\.cc|jupiterthewarlock\.com)/.test(game.url)));
   assert.ok(!games.some((game) => game.url.includes('thejunkyardoftheend')));
   assert.deepEqual(notes.map((note) => note.url), [

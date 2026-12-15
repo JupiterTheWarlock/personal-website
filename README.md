@@ -92,18 +92,13 @@ npm run build
 
 ### Unity 游戏接入约定
 
-游戏的当前公开分享入口为 **https://games.jupiterthewarlock.com/aaa-sewer-king/**，由独立 Pages 项目 `jupiter-games` 承载。删除 slug 只会进入游戏列表，游戏站没有个人主页导航。主站作品卡片和旧介绍页转到该地址，四种语言继续保留。完整构建和发布方式见 [独立游戏站](games-site/README.md)。
+《AAA下水道清理大王》的[网页版试玩](https://clogfather.jupiterthewarlock.com/)由游戏工程独立发布。个人站首屏、作品卡片和旧介绍页按语言直达 /zh/、/zh-tw/、/en/ 或 /ja/。中、英、日三张主胶囊图和图标取自试玩站的发布文件，简繁中文共用中文图。
 
-2026-10-26 起 Web 试玩下线：介绍页的“在 TapTap 上试玩”按钮打开 https://www.taptap.cn/app/978232 ，不再挂载 iframe；主站与游戏站都不再生成 `/play/` 运行壳。R2 上的 0.3.6 构建保留，发布清单 `config/aaa-sewer-king.release.json` 和 `scripts/unity-r2.mjs`、`scripts/prepare-unity.mjs` 保留，供将来恢复 Web 试玩时使用。
-
-- 介绍页：`/{locale}/games/aaa-sewer-king/`。
-- 主站旧地址 `/{locale}/games/aaa-sewer-king/` 继续 301 到游戏站；主站和游戏站旧 `/play/` 入口均 301 到 TapTap。
-- 资源放现有 R2/CDN 的独立版本目录；当前不再由 Pages 生成运行壳，也不再随构建更新。
-- `aaa-sewer-king`、`runawayengine` 和 `booom2026` 的新旧独立游戏域名保持退役。
+[独立游戏站](games-site/README.md)保留原有介绍页。两个站的旧 /play/ 地址均跳到新版试玩，浏览器自动选择语言。旧版 0.3.6 的 R2 文件和发布脚本保留，当前构建不使用它们。
 
 ## 分享卡片
 
-主站和游戏站在静态 HTML 中输出 Open Graph 与 X 大图卡片信息。主站各语言共用英文名片模式的 1200 × 630 截图 `public/images/social/home-card-en.png`，卡片标题与描述仍随链接语言切换。当前封面在名片模式基础上将文字和场景取景下移约 25 像素，并稍微压暗简介背后的背景；这些调整只用于分享封面。更新封面时打开英文首页，按 Alt + 反引号键切入名片模式，隐藏导航和作品列表后截图；保留文件名，或同时修改 `app/i18n/metadata.ts` 的引用。游戏站使用现有宣传插画。图鉴首页使用 `public/social/atlas.png`，风格与游戏详情页使用各自的真实截图，随图鉴发布快照一起同步。
+主站和游戏站在静态 HTML 中输出 Open Graph 与 X 大图卡片信息。主站各语言共用英文名片模式的 1200 × 630 截图 `public/images/social/home-card-en.png`，卡片标题与描述仍随链接语言切换。当前封面在名片模式基础上将文字和场景取景下移约 25 像素，并稍微压暗简介背后的背景；这些调整只用于分享封面。更新封面时打开英文首页，按 Alt + 反引号键切入名片模式，隐藏导航和作品列表后截图；保留文件名，或同时修改 `app/i18n/metadata.ts` 的引用。游戏站使用与试玩页一致的主胶囊图。图鉴首页使用 `public/social/atlas.png`，风格与游戏详情页使用各自的真实截图，随图鉴发布快照一起同步。
 
 ## 🌐 多语言
 

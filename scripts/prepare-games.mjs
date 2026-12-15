@@ -6,7 +6,7 @@ import { build } from 'esbuild';
 const root = fileURLToPath(new URL('../', import.meta.url));
 const out = path.join(root, 'games-site/out');
 await mkdir(path.join(out, 'images/games'), { recursive: true });
-for (const name of ['aaa-sewer-king-promo-zh-CN.jpg', 'aaa-sewer-king-promo.jpg', 'aaa-sewer-king-icon.png']) {
+for (const name of ['clogfather-zh.jpg', 'clogfather-ja.jpg', 'clogfather-en.jpg', 'clogfather-icon.png']) {
   await copyFile(path.join(root, 'public/images/games', name), path.join(out, 'images/games', name));
 }
 await build({ entryPoints: [path.join(root, 'games-site/worker.ts')], outfile: path.join(out, '_worker.js'), bundle: true, format: 'esm', platform: 'browser', target: 'es2022' });

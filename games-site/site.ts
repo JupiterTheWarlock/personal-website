@@ -28,6 +28,6 @@ export function gamesMetadata(locale: Locale, game = false): Metadata {
       canonical: url,
       languages: { ...Object.fromEntries(locales.map(value => [value, `${gamesOrigin}${gamesPath(path, value)}`])), 'x-default': `${gamesOrigin}${path}` },
     },
-    icons: { icon: '/images/games/aaa-sewer-king-icon.png' },
+    icons: { icon: '/images/games/clogfather-icon.png' },
   };
 }

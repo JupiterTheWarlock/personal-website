@@ -1,4 +1,5 @@
 import { languageRedirect } from '../app/i18n/request-routing';
+import { demoOrigin } from '../app/content/sewer-king';
 
 type PagesContext = {
   request: Request & { cf?: { country?: string } };
@@ -21,7 +22,7 @@ export function onRequest({ request, next }: PagesContext) {
   }
   // The WebGL runtime is retired; keep old links from reaching a stale shell.
   if (url.pathname === '/games/aaa-sewer-king/play' || url.pathname.startsWith('/games/aaa-sewer-king/play/')) {
-    return Response.redirect('https://www.taptap.cn/app/978232', 301);
+    return Response.redirect(demoOrigin + '/', 301);
   }
   const country = request.cf?.country ?? request.headers.get('cf-ipcountry');
   return languageRedirect(request, country) ?? next();
