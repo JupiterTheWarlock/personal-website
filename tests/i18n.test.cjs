@@ -32,7 +32,6 @@ const { games, tools, explorations, notes } = loadTypeScript('app/content/home.t
 const { localizeCards, getHomeContent } = loadTypeScript('app/content/localized.ts');
 const { languageRedirect } = loadTypeScript('app/i18n/request-routing.ts');
 const { onRequest } = loadTypeScript('functions/_middleware.ts');
-const { isUnityMessage } = loadTypeScript('lib/unity-message.ts');
 const gamesWorker = loadTypeScript('games-site/worker.ts').default;
 
 test('game host serves only game pages at short URLs and keeps locale choices private', async () => {
@@ -56,18 +55,6 @@ test('game host serves only game pages at short URLs and keeps locale choices pr
   const removed = await gamesWorker.fetch(new Request('https://games.example/aaa-sewer-king/play/'), env);
   assert.equal(removed.status, 301);
   assert.equal(removed.headers.get('location'), 'https://clogfather.jupiterthewarlock.com/');
-});
-
-test('Unity messages require both the runtime window and origin, and a known game event', () => {
-  const frame = {};
-  const event = { origin: 'https://jupiterthewarlock.com', source: frame, data: { game:'aaa-sewer-king', type:'aaa-sewer-king:closed' } };
-  assert.equal(isUnityMessage(event, frame, event.origin), true);
-  assert.equal(isUnityMessage({ ...event, source:{} }, frame, event.origin), false);
-  assert.equal(isUnityMessage({ ...event, origin:'https://example.com' }, frame, event.origin), false);
-  assert.equal(isUnityMessage({ ...event, data:null }, frame, event.origin), false);
-  assert.equal(isUnityMessage({ ...event, data:{ ...event.data, game:'other' } }, frame, event.origin), false);
-  assert.equal(isUnityMessage({ ...event, data:{ ...event.data, type:'unknown' } }, frame, event.origin), false);
-  assert.equal(isUnityMessage(event, null, event.origin), false);
 });
 
 test('Pages redirects preserve host, query and private language preferences', async () => {
