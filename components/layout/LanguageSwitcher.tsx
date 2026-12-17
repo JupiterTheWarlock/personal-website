@@ -2,7 +2,7 @@
 
 import React from 'react';
 import { useRouter, useParams } from 'next/navigation';
-import { locales, localeNames, localeCookie, isLocale, fallbackLocale, type Locale } from '@/app/i18n/config';
+import { locales, localeNames, saveLocaleChoice, isLocale, fallbackLocale, type Locale } from '@/app/i18n/config';
 import { localizedPath } from '@/app/i18n/routing';
 
 export default function LanguageSwitcher({ label }: { label: string }) {
@@ -12,7 +12,7 @@ export default function LanguageSwitcher({ label }: { label: string }) {
 
   const handleLocaleChange = (newLocale: Locale) => {
     if (!isLocale(newLocale) || newLocale === currentLocale) return;
-    document.cookie = `${localeCookie}=${newLocale}; Path=/; Max-Age=31536000; SameSite=Lax${window.location.protocol === 'https:' ? '; Secure' : ''}`;
+    saveLocaleChoice(newLocale);
     const path = localizedPath(window.location.pathname, newLocale);
     router.push(`${path}${window.location.search}${window.location.hash}`, { scroll: false });
   };

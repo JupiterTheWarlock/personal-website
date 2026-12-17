@@ -15,3 +15,8 @@ export const localeNames: Record<Locale, string> = {
 export function isLocale(value: string | undefined | null): value is Locale {
   return locales.some((locale) => locale === value);
 }
+
+/** Browser-only: remember a manual language choice for a year (shared by the main site and the games site). */
+export function saveLocaleChoice(locale: Locale) {
+  document.cookie = `${localeCookie}=${locale}; Path=/; Max-Age=31536000; SameSite=Lax${location.protocol === 'https:' ? '; Secure' : ''}`;
+}
