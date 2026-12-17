@@ -145,4 +145,5 @@ export const notes: ContentCardData[] = [
   },
 ];
 
-export const avatarUrl = 'https://cfr2cdn.jthewl.cc/头像.jpg';
+// Local 160px copy of https://cfr2cdn.jthewl.cc/头像.jpg; the page shows it at 52px.
+export const avatarUrl = '/images/avatar.jpg';

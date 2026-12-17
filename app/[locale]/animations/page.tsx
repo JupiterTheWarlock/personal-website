@@ -6,7 +6,8 @@ import { notFound } from 'next/navigation';
 
 export function generateMetadata({ params }: { params: { locale: string } }) {
   if (!isLocale(params.locale)) notFound();
-  return localizedMetadata(params.locale, 'animations/');
+  // Placeholder page: reachable from old links, but kept out of search results until it has content.
+  return { ...localizedMetadata(params.locale, 'animations/'), robots: { index: false, follow: true } };
 }
 
 export default function AnimationsPage({

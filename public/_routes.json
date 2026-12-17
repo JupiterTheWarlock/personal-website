@@ -13,6 +13,9 @@
     "/images/*",
     "/sitemap.xml",
     "/robots.txt",
+    "/favicon.ico",
+    "/icon.png",
+    "/apple-touch-icon.png",
     "/404.html"
   ]
 }

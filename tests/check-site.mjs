@@ -51,12 +51,12 @@ for (const locale of locales) {
   }
   const head = html.split('</head>')[0];
   assert.ok(head.includes('name="twitter:card" content="summary_large_image"'));
-  const imageUrl = `${canonicalOrigin}/images/social/home-card-en.png`;
+  const imageUrl = `${canonicalOrigin}/images/social/home-card-en.jpg`;
   assert.ok(head.includes(`property="og:image" content="${imageUrl}"`));
   assert.ok(head.includes(`name="twitter:image" content="${imageUrl}"`));
-  const image = await fetch(`${base}/images/social/home-card-en.png`, { headers: { 'user-agent': 'Twitterbot/1.0' } });
+  const image = await fetch(`${base}/images/social/home-card-en.jpg`, { headers: { 'user-agent': 'Twitterbot/1.0' } });
   assert.equal(image.status, 200);
-  assert.match(image.headers.get('content-type'), /image\/png/);
+  assert.match(image.headers.get('content-type'), /image\/jpeg/);
   const notes = html.match(/<section id="notes"[^>]*>([\s\S]*?)<\/section>/)?.[1];
   assert.ok(notes.includes('2100813911104872633?s=20') && notes.includes('2064052795721085254?s=20'));
   assert.ok(!notes.includes('blog.jthewl.cc') && !notes.includes('blog.jupiterthewarlock.com'));
@@ -82,6 +82,11 @@ for (const locale of locales) {
 }
 
 assert.equal((await fetch(`${base}/xx-XX/`)).status, 404);
+const missing = await fetch(`${base}/no-such-page/`);
+assert.equal(missing.status, 404);
+const missingHtml = await missing.text();
+assert.ok(missingHtml.includes('noindex') && missingHtml.includes('href="/zh-CN/"') && !missingHtml.includes('This page could not be found'));
+for (const icon of ['/favicon.ico', '/icon.png', '/apple-touch-icon.png', '/images/avatar.jpg']) assert.equal((await fetch(`${base}${icon}`)).status, 200, icon);
 assert.equal((await fetch(`${base}/junkyard-scene/host.js`)).status, 200);
 const sitemap = await (await fetch(`${base}/sitemap.xml`)).text();
 for (const locale of locales) assert.ok(sitemap.includes(`${canonicalOrigin}/${locale}/`));

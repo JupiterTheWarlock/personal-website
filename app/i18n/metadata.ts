@@ -16,7 +16,7 @@ export function localizedMetadata(locale: Locale, path = '', page?: { title: str
   const title = page ? `${page.title} — ${messages.hero.title}` : path ? `${messages.animations.title} — ${messages.hero.title}` : messages.meta.title;
   const description = page?.description || messages.meta.description;
   const url = `${siteUrl}/${locale}/${path}`;
-  const image = { url: `${siteUrl}/images/social/home-card-en.png`, width: 1200, height: 630, alt: messages.meta.title };
+  const image = { url: `${siteUrl}/images/social/home-card-en.jpg`, width: 1200, height: 630, alt: messages.meta.title };
   return {
     title,
     description,
@@ -35,6 +35,9 @@ export function localizedMetadata(locale: Locale, path = '', page?: { title: str
       canonical: url,
       languages: languageAlternates(path),
     },
-    icons: { icon: 'https://cfr2cdn.jthewl.cc/头像.jpg' },
+    icons: {
+      icon: [{ url: '/favicon.ico', sizes: '48x48' }, { url: '/icon.png', type: 'image/png', sizes: '192x192' }],
+      apple: '/apple-touch-icon.png',
+    },
   };
 }

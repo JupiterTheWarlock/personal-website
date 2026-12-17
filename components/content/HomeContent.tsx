@@ -82,7 +82,7 @@ export default function HomeContent({ copy, content }: HomeContentProps) {
             more={{ href: 'https://jupiter-the-warlock.itch.io/', label: copy.home.allOnItch }} />
           <article className="feature-card">
             <a className="feature-media" href={featured.url} {...external(featured.url)} tabIndex={-1} aria-hidden="true">
-              <img src={featured.image} width={1232} height={706} alt={copy.sewerKing.artworkAlt} />
+              <img src={featured.image} width={1232} height={706} alt={copy.sewerKing.artworkAlt} fetchPriority="high" />
             </a>
             <div className="feature-body">
               <span className="feature-badge"><i aria-hidden="true" />{edition}</span>
