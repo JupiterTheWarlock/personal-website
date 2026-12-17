@@ -1,5 +1,5 @@
 import * as THREE from "../vendor/three.module.min.js";
-import { VOID_JELLYFISH_GEOMETRY } from "../void_jellyfish_geometry.js";
+import { VOID_JELLYFISH_GEOMETRY, VOID_JELLYFISH_PATHS, traceVoidJellyfishPath } from "../void_jellyfish_geometry.js";
 import { HOME_SCENE_ENVELOPE_POLICY } from "./home_scene_policy.js";
 import { WORLD_SURFACE_LIGHT_ROLES } from "./structure_portrait_generator.js";
 
@@ -362,25 +362,13 @@ function scaledSourcePoint(x, y, scale, center = SOURCE_EYE_CENTER) {
 }
 
 function bodyShape(scale = 1) {
-  const point = (x, y) => scaledSourcePoint(x, y, scale);
-  const shape = new THREE.Shape();
-  shape.moveTo(...point(120, 16));
-  shape.bezierCurveTo(...point(84, 72), ...point(48, 128), ...point(48, 184));
-  shape.bezierCurveTo(...point(48, 239), ...point(79, 270), ...point(120, 270));
-  shape.bezierCurveTo(...point(161, 270), ...point(192, 239), ...point(192, 184));
-  shape.bezierCurveTo(...point(192, 128), ...point(156, 72), ...point(120, 16));
-  return shape;
+  return traceVoidJellyfishPath(new THREE.Shape(), VOID_JELLYFISH_PATHS.body,
+    (x, y) => scaledSourcePoint(x, y, scale));
 }
 
 function eyeShape(scale = 1) {
-  const point = (x, y) => scaledSourcePoint(x, y, scale);
-  const shape = new THREE.Shape();
-  shape.moveTo(...point(70, 184));
-  shape.bezierCurveTo(...point(83, 158), ...point(102, 148), ...point(120, 148));
-  shape.bezierCurveTo(...point(138, 148), ...point(157, 158), ...point(170, 184));
-  shape.bezierCurveTo(...point(157, 210), ...point(138, 220), ...point(120, 220));
-  shape.bezierCurveTo(...point(102, 220), ...point(83, 210), ...point(70, 184));
-  return shape;
+  return traceVoidJellyfishPath(new THREE.Shape(), VOID_JELLYFISH_PATHS.eye,
+    (x, y) => scaledSourcePoint(x, y, scale));
 }
 
 function circleShape(centerX, centerY, radius) {

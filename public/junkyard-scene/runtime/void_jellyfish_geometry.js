@@ -1,15 +1,73 @@
+// One set of control points for the animated SVG, Three.js scene and brand mark.
+// Change the silhouette here; generated SVG paths and small glyphs follow it.
+const freezePath = (commands) => Object.freeze(commands.map(Object.freeze));
+
+export const VOID_JELLYFISH_PATHS = Object.freeze({
+  body: freezePath([
+    ["M", 120, 16],
+    ["C", 84, 72, 48, 128, 48, 184],
+    ["C", 48, 239, 79, 270, 120, 270],
+    ["C", 161, 270, 192, 239, 192, 184],
+    ["C", 192, 128, 156, 72, 120, 16],
+    ["Z"],
+  ]),
+  eye: freezePath([
+    ["M", 70, 184],
+    ["C", 83, 158, 102, 148, 120, 148],
+    ["C", 138, 148, 157, 158, 170, 184],
+    ["C", 157, 210, 138, 220, 120, 220],
+    ["C", 102, 220, 83, 210, 70, 184],
+    ["Z"],
+  ]),
+});
+
+const identityPoint = (x, y) => [x, y];
+const compactNumber = (value) => Number(value.toFixed(6));
+const assetPoint = (x, y) => [x * .085 + 1.8, y * .085 + .65];
+
+export function voidJellyfishPathData(path, project = identityPoint) {
+  return path.map(([command, ...coordinates]) => {
+    const points = [];
+    for (let i = 0; i < coordinates.length; i += 2) {
+      points.push(...project(coordinates[i], coordinates[i + 1]).map(compactNumber));
+    }
+    return command + points.join(" ");
+  }).join(" ");
+}
+
+// Works with Three.Shape without making the shared geometry depend on Three.js.
+export function traceVoidJellyfishPath(target, path, project = identityPoint) {
+  for (const [command, ...coordinates] of path) {
+    const points = [];
+    for (let i = 0; i < coordinates.length; i += 2) {
+      points.push(...project(coordinates[i], coordinates[i + 1]));
+    }
+    if (command === "M") target.moveTo(...points);
+    else if (command === "C") target.bezierCurveTo(...points);
+    else if (command === "Z") target.closePath();
+  }
+  return target;
+}
+
+const iris = Object.freeze({ cx: 120, cy: 184, radius: 25 });
+const pupil = Object.freeze({ cx: 120, cy: 184, radius: 17 });
+const assetCircle = ({ cx, cy, radius }) => {
+  const [x, y] = assetPoint(cx, cy);
+  return Object.freeze({ cx: compactNumber(x), cy: compactNumber(y), radius: compactNumber(radius * .085) });
+};
+
 export const VOID_JELLYFISH_GEOMETRY = Object.freeze({
   viewBox: "0 0 240 350",
-  bodyPath: "M120 16 C84 72 48 128 48 184 C48 239 79 270 120 270 C161 270 192 239 192 184 C192 128 156 72 120 16 Z",
+  bodyPath: voidJellyfishPathData(VOID_JELLYFISH_PATHS.body),
   bodyBounds: Object.freeze({ left: 48, right: 192, top: 16, bottom: 270 }),
-  eyePath: "M70 184 C83 158 102 148 120 148 C138 148 157 158 170 184 C157 210 138 220 120 220 C102 220 83 210 70 184 Z",
-  iris: Object.freeze({ cx: 120, cy: 184, radius: 25 }),
-  pupil: Object.freeze({ cx: 120, cy: 184, radius: 17 }),
+  eyePath: voidJellyfishPathData(VOID_JELLYFISH_PATHS.eye),
+  iris,
+  pupil,
   asset: Object.freeze({
-    bodyPath: "M12 2.01 C8.94 6.77 5.88 11.53 5.88 16.29 C5.88 20.965 8.515 23.6 12 23.6 C15.485 23.6 18.12 20.965 18.12 16.29 C18.12 11.53 15.06 6.77 12 2.01 Z",
-    eyePath: "M7.75 16.29 C8.855 14.08 10.47 13.23 12 13.23 C13.53 13.23 15.145 14.08 16.25 16.29 C15.145 18.5 13.53 19.35 12 19.35 C10.47 19.35 8.855 18.5 7.75 16.29 Z",
-    iris: Object.freeze({ cx: 12, cy: 16.29, radius: 2.125 }),
-    pupil: Object.freeze({ cx: 12, cy: 16.29, radius: 1.445 }),
+    bodyPath: voidJellyfishPathData(VOID_JELLYFISH_PATHS.body, assetPoint),
+    eyePath: voidJellyfishPathData(VOID_JELLYFISH_PATHS.eye, assetPoint),
+    iris: assetCircle(iris),
+    pupil: assetCircle(pupil),
   }),
 });
 

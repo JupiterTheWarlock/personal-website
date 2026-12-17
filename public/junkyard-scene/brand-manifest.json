@@ -4,7 +4,7 @@
   "source": "tools/jthewl-brand/scene",
   "files": {
     "assets/pixel-cosmos/PIXEL_COSMOS_LICENSE.txt": "f3dcbc0145394e1aed26bb71eda87414b27b0845068c162b43b615f3b5786a76",
-    "assets/pixel-cosmos/THIRD_PARTY_NOTICES.md": "c9044e3654154ea90304ef5c290b7801d6ed04e3b891ca684637346c4022c3a7",
+    "assets/pixel-cosmos/THIRD_PARTY_NOTICES.md": "1b6580ba71729d664600786ad835d9f553f6fbdec34d99d393e85677dd15c575",
     "assets/pixel-cosmos/noise-core.glsl": "4f9752684910ee82600f7ef91f2f52c5060b4ec37bc430f9a340e04a4c871a5a",
     "assets/pixel-cosmos/pixel/amber.glb": "4b9c1162ca4771089e570a23af5cabe762fb9262700bba9798a9f160652778d7",
     "assets/pixel-cosmos/pixel/amber.preset.json": "6e3db0de4b8e60ab1b5d8b1352434ca47f48573b6649a376f967e07a7e749c1d",
@@ -43,7 +43,8 @@
     "runtime/visual_runtime.mjs": "e8ea558f7d5d5ecf28e6bf3a82299fca5ef25592123333394821997c74952162",
     "runtime/void_jellyfish.css": "7a437e5e5af5cffb975c009eca8477db39dd23850bcd20cfeb211f81dd90dd2b",
     "runtime/void_jellyfish.js": "8ea22561169934489fa90227f7e789689b57642b2ccbf588f6834236fd6a7e61",
-    "runtime/void_jellyfish_geometry.js": "64a659c236b8c749d0b84752888fd8cd32f651e16109f719518e6fc1aba4786a",
+    "runtime/void_jellyfish_geometry.js": "2e5c2b208fbfefa1c85d676db39fdd83e7ac32e483312652b1b172768f4acd44",
+    "runtime/void_jellyfish_mark.js": "cd224c0605f912dd00f80ad3adce84a72c5086625b3f410b2c5c1b148eb43a12",
     "runtime/world_appearance/environment_dust.js": "c2f5c1d67c084f7a7fdfaaa4513bd9254fd50750d13f2a5facab792d69497c97",
     "runtime/world_appearance/home_camera.js": "8ebc7d5dd2cb328440710ae5c4de904970531d3b1a22938e7417dfeb312d85ab",
     "runtime/world_appearance/home_scene_policy.js": "87107a9413aed9ebc1349055c59f1ca048de42bce42f6cd676b8ea9111f117a3",
@@ -53,7 +54,7 @@
     "runtime/world_appearance/sky_generator.js": "8b8f21ca995daad85fd84f8d160d026e953697b1fde2502ab7127eca41b4f355",
     "runtime/world_appearance/structure_portrait_catalog.js": "dc65f75ed56fe2fa1b6abbff2a84371b9f15be1ab6f3325256da4e935854f6c3",
     "runtime/world_appearance/structure_portrait_generator.js": "8b3940c0361b45e4cd7ef1f0d26921650cbbcb27d11f445e987a29dd47d633f4",
-    "runtime/world_appearance/void_jellyfish_sprite.js": "614b5420f005126f881f1a2b7bb5201353e9c7b3876b2f4dbd80d87286a6a8e1",
+    "runtime/world_appearance/void_jellyfish_sprite.js": "440c92a35570a48599b020bba48153a10b5a6996cf7b3c5f423e1c6c24bed19c",
     "scene-data.js": "a4d6db6138403ef99ab2c5e2d739cbc44e0958dbb413541cd4b45321df3ecb41",
     "scene.css": "cc7dd6fbe2b61c2f8ed34c4d356e22f1b1dd856826347cfd2210c0f8568c1850",
     "stars.css": "ceac9a1a7230b88b32d7571919a806fc680eacd20c2d5ca5b2f9de0c8f1c8e73"
