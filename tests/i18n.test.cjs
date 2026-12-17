@@ -70,10 +70,10 @@ test('Pages redirects preserve host, query and private language preferences', as
   assert.match(response.headers.get('vary'), /Accept-Language/);
 });
 
-test('Pages uses trusted country metadata and safely ignores malformed saved preferences', async () => {
+test('Pages uses country metadata when the browser language is unsupported, and ignores malformed saved preferences', async () => {
   for (const [country, locale] of Object.entries({ CN:'zh-CN', TW:'zh-TW', JP:'ja-JP', DE:'en-US' })) {
     const request = new Request('https://example.com/', {
-      headers: { cookie: 'NEXT_LOCALE=%broken', 'accept-language': 'en', 'cf-ipcountry': 'TW' },
+      headers: { cookie: 'NEXT_LOCALE=%broken', 'accept-language': 'ko', 'cf-ipcountry': 'TW' },
     });
     Object.defineProperty(request, 'cf', { value: { country } });
     const response = await onRequest({ request, next() { assert.fail('must redirect'); } });
@@ -114,13 +114,15 @@ test('retired WebGL runtime redirects to the standalone demo', async () => {
 
 test('manual preference wins over region and browser; invalid cookies are ignored', () => {
   assert.equal(detectLocale({ saved: 'zh-TW', country: 'CN', acceptLanguage: 'ja' }), 'zh-TW');
-  assert.equal(detectLocale({ saved: 'fr-FR', country: 'JP', acceptLanguage: 'en' }), 'ja-JP');
-  assert.equal(detectLocale({ saved: '../../evil', country: 'JP', acceptLanguage: 'en' }), 'ja-JP');
+  assert.equal(detectLocale({ saved: 'fr-FR', country: 'JP', acceptLanguage: 'ko' }), 'ja-JP');
+  assert.equal(detectLocale({ saved: '../../evil', country: 'JP', acceptLanguage: 'ko' }), 'ja-JP');
 });
 
-test('regions cover all four languages and unknown regions use the browser', () => {
+test('browser language wins over region; regions cover all four languages when the browser is unsupported', () => {
+  assert.equal(detectLocale({ country: 'HK', acceptLanguage: 'zh-CN,zh;q=0.9' }), 'zh-CN');
+  assert.equal(detectLocale({ country: 'JP', acceptLanguage: 'en-US' }), 'en-US');
   for (const [country, locale] of Object.entries({ CN:'zh-CN', TW:'zh-TW', HK:'zh-TW', MO:'zh-TW', US:'en-US', JP:'ja-JP' })) {
-    assert.equal(detectLocale({ country, acceptLanguage: 'en-US' }), locale, country);
+    assert.equal(detectLocale({ country, acceptLanguage: 'ko' }), locale, country);
   }
   assert.equal(detectLocale({ country: 'CA', acceptLanguage: 'fr-CA,ja;q=0.8' }), 'ja-JP');
   assert.equal(detectLocale({ country: 'KR', acceptLanguage: 'ko' }), 'en-US');

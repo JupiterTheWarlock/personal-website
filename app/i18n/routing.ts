@@ -35,8 +35,9 @@ export function detectLocale({ saved, country, acceptLanguage }: {
   acceptLanguage?: string | null;
 }): Locale {
   if (isLocale(saved)) return saved;
-  return countryLocales[country?.toUpperCase() ?? '']
-    ?? browserLocale(acceptLanguage ?? '')
+  // Browser language first: visitors behind proxies often exit in HK/TW/JP and would get the wrong script.
+  return browserLocale(acceptLanguage ?? '')
+    ?? countryLocales[country?.toUpperCase() ?? '']
     ?? fallbackLocale;
 }
 

@@ -8,7 +8,7 @@
 - Pages 根目录：`games-site`；命令：`npm run build`；输出：`out`；Node.js 22。
 - 此目录的构建脚本先在父目录 `npm ci`，再执行父目录 `build:games`，共用锁定依赖和发布清单。
 - 本机从仓库根运行 `npm run build:games`、`npm run start:games`（8096）、`node tests/check-games-site.mjs`。
-- `worker.ts` 在不改变短网址的情况下提供对应语言 HTML。`?lang=` 明确选择优先于浏览器保存值、访问地区和浏览器语言；下拉框保存选择并保留路径、其他参数和锚点。页面使用私有缓存，四种语言分别有 canonical 和替代链接。
+- `worker.ts` 在不改变短网址的情况下提供对应语言 HTML。`?lang=` 明确选择优先于浏览器保存值、浏览器语言和访问地区；下拉框保存选择并保留路径、其他参数和锚点。页面使用私有缓存，四种语言分别有 canonical 和替代链接。
 - 未知路径返回 404；内部语言目录不作为公开入口。`/aaa-sewer-king/play/` 及其子路径直接 301 到 https://clogfather.jupiterthewarlock.com/，运行壳不再生成。
 - `prepare-games.mjs` 仅复制三张游戏主胶囊图与游戏图标，生成 Worker、响应头、404、robots、sitemap。
 
